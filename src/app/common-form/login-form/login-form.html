@@ -1,0 +1,168 @@
+<main
+  class="min-h-screen grid place-items-center p-6 max-[420px]:p-4 bg-[#eef4f7]"
+  style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cg stroke='%2379a7b5' stroke-width='1.5' opacity='.26'%3E%3Cpath d='M80 125h135v82H80zM385 80h135v82H385zM235 330h135v82H235zM420 410h135v82H420z'/%3E%3Cpath d='M215 166h88l82-45M370 412l-30-40M520 162v120l-80 128M215 371l-70 69'/%3E%3C/g%3E%3Cg fill='%230d9488' opacity='.24'%3E%3Ccircle cx='215' cy='166' r='7'/%3E%3Ccircle cx='385' cy='121' r='7'/%3E%3Ccircle cx='370' cy='412' r='7'/%3E%3Ccircle cx='520' cy='282' r='7'/%3E%3Ccircle cx='145' cy='440' r='7'/%3E%3C/g%3E%3Cg stroke='%234f46e5' stroke-width='1' opacity='.16'%3E%3Cpath d='M110 155h75M110 175h55M415 110h75M415 130h55M265 360h75M265 380h55M450 440h75M450 460h55'/%3E%3C/g%3E%3C/svg%3E&quot;), radial-gradient(circle at 12% 18%, rgb(13 148 136 / 18%), transparent 34%), radial-gradient(circle at 88% 82%, rgb(79 70 229 / 16%), transparent 38%), linear-gradient(135deg, #eefbf9 0%, #e7eef9 52%, #f2efff 100%); background-size: 600px 600px, cover, cover, cover; background-position: center; background-repeat: repeat, no-repeat, no-repeat, no-repeat;"
+>
+  <section
+    class="w-full max-w-114 p-9 max-[420px]:p-7 border border-slate-200 rounded-xl bg-white shadow-[0_1rem_2.5rem_rgb(15_23_42/8%)]"
+    aria-labelledby="login-heading"
+  >
+    <header class="mb-7 text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <svg
+          class="w-11 h-11 shrink-0 drop-shadow-[0_0.5rem_0.75rem_rgb(15_23_42/16%)]"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="login-logo-gradient"
+              x1="4"
+              y1="4"
+              x2="44"
+              y2="44"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#4f46e5" />
+              <stop offset="1" stop-color="#0d9488" />
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#login-logo-gradient)" />
+          <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 25h8l5-8h9M21 25l5 8h9" />
+          </g>
+          <g fill="#fff">
+            <circle cx="13" cy="25" r="3" />
+            <circle cx="26" cy="17" r="3" />
+            <circle cx="35" cy="25" r="3" />
+            <circle cx="26" cy="33" r="3" />
+          </g>
+          <circle cx="26" cy="25" r="4" fill="#fff" />
+          <circle cx="26" cy="25" r="2" fill="#0d9488" />
+        </svg>
+        <div class="flex flex-col items-start text-left">
+          <h1 id="login-heading" class="text-xl font-bold text-slate-800 mb-1">Welcome Back!</h1>
+          <p class="text-sm text-slate-600 font-semibold">Sign in to your Track ERP account</p>
+        </div>
+      </div>
+    </header>
+
+    <form class="grid gap-4" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="grid gap-1.5">
+        <label for="username" class="text-sm font-bold text-gray-900 mb-1 block">
+          Email Address
+        </label>
+        <app-prime-inputtext
+          id="username"
+          type="email"
+          [value]="loginForm.controls.username.value"
+          (valueChange)="updateUsername($event)"
+          autocomplete="username"
+          placeholder="you@example.com"
+          ariaLabel="Email address"
+          [invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched"
+          [fluid]="true"
+          inputClass="w-full box-border p-3 rounded-md border border-slate-200 text-sm text-slate-700 bg-white focus:border-blue-600 focus:outline-2 focus:outline-blue-600/10 aria-invalid:border-red-600"
+          class="block w-full"
+        />
+        @if (loginForm.controls.username.touched && loginForm.controls.username.hasError('required')) {
+          <p id="username-error" class="m-0 text-[0.6875rem] leading-[1.35] text-red-600" role="alert">
+            Username is required.
+          </p>
+        } @else if (loginForm.controls.username.touched && loginForm.controls.username.hasError('email')) {
+          <p id="username-error" class="m-0 text-[0.6875rem] leading-[1.35] text-red-600" role="alert">
+            Enter a valid email address.
+          </p>
+        }
+      </div>
+
+      <div class="grid gap-1.5">
+        <div class="flex items-center justify-between">
+          <label for="password" class="text-sm font-bold text-gray-900 mb-1 block">Password</label>
+          <app-prime-button
+            label="Forgot Password?"
+            [text]="true"
+            [link]="true"
+            size="small"
+            buttonClass="text-teal-700! hover:underline"
+            (clicked)="onPasswordReset()"
+          />
+        </div>
+        <div class="relative">
+          <app-prime-inputtext
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            [value]="loginForm.controls.password.value"
+            (valueChange)="updatePassword($event)"
+            autocomplete="current-password"
+            placeholder="********"
+            ariaLabel="Password"
+            [invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+            [fluid]="true"
+            inputClass="w-full box-border p-3 rounded-md border border-slate-200 text-sm text-slate-700 bg-white focus:border-blue-600 focus:outline-2 focus:outline-blue-600/10 aria-invalid:border-red-600"
+            class="block w-full"
+          />
+          <app-prime-button
+            label=""
+            [icon]="showPassword ? 'eye-slash' : 'eye'"
+            [iconOnly]="true"
+            [text]="true"
+            [link]="true"
+            size="small"
+            [ariaLabel]="showPassword ? 'Hide password' : 'Show password'"
+            class="absolute top-1/2 right-3 -translate-y-1/2"
+            buttonClass="text-teal-700!"
+            (clicked)="togglePasswordVisibility()"
+          />
+        </div>
+        @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+          <p id="password-error" class="m-0 text-[0.6875rem] leading-[1.35] text-red-600" role="alert">
+            Password is required.
+          </p>
+        } @else if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <p id="password-error" class="m-0 text-[0.6875rem] leading-[1.35] text-red-600" role="alert">
+            Use exactly 8 letters/numbers with one uppercase letter and one number.
+          </p>
+        }
+      </div>
+
+      <app-prime-checkbox
+        id="remember-me"
+        name="remember-me"
+        label="Remember me"
+        [(checked)]="rememberMe"
+        class="flex items-center gap-1.5 text-sm text-slate-500"
+      />
+
+      <app-prime-button
+        label="Sign In"
+        type="submit"
+        severity="contrast"
+        [fluid]="true"
+        class="w-full"
+        buttonClass="w-full bg-slate-900 text-white py-2.5 rounded-md text-sm font-semibold cursor-pointer"
+      />
+
+      @if (submitted) {
+        <p class="m-0 text-xs text-center text-green-700" role="status">Login details are valid.</p>
+      }
+
+      <div
+        class="flex items-center gap-3 text-xs text-slate-400 before:h-px before:flex-1 before:bg-slate-200 before:content-[''] after:h-px after:flex-1 after:bg-slate-200 after:content-['']"
+      >
+        <span>Or</span>
+      </div>
+
+      <p class="text-center text-sm text-slate-600 mb-0">
+        Don't have an account?
+        <app-prime-button
+          label="Sign up"
+          [text]="true"
+          [link]="true"
+          size="small"
+          buttonClass="text-teal-700! hover:underline"
+          (clicked)="onSignup()"
+        />
+      </p>
+    </form>
+  </section>
+</main>

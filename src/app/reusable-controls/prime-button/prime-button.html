@@ -1,0 +1,62 @@
+<button
+  pButton
+  [type]="type()"
+  [severity]="severity()"
+  [size]="size()"
+  [outlined]="outlined()"
+  [text]="text()"
+  [raised]="raised()"
+  [rounded]="rounded()"
+  [plain]="plain()"
+  [link]="link()"
+  [fluid]="fluid()"
+  [disabled]="disabled() || loading()"
+  [attr.id]="id()"
+  [attr.name]="name()"
+  [attr.value]="value()"
+  [attr.title]="title()"
+  [attr.tabindex]="tabIndex()"
+  [attr.aria-label]="ariaLabel() || label() || null"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [class.prime-button--icon-only]="iconOnly()"
+  [ngClass]="buttonClass()"
+  (click)="clicked.emit($event)"
+>
+  @if (loading()) {
+    <span
+      class="prime-button__loading-icon"
+      [ngClass]="loadingIcon()"
+      aria-hidden="true"
+    ></span>
+  } @else if (icon() === 'google' && iconPosition() === 'left') {
+    <svg data-p-icon="google" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (icon() === 'apple' && iconPosition() === 'left') {
+    <svg data-p-icon="apple" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (icon() === 'eye' && iconPosition() === 'left') {
+    <svg data-p-icon="eye" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (icon() === 'eye-slash' && iconPosition() === 'left') {
+    <svg data-p-icon="eye-slash" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (icon() && iconPosition() === 'left') {
+    <span class="prime-button__icon" [ngClass]="icon()" aria-hidden="true"></span>
+  }
+
+  @if (label()) {
+    <span [class.prime-button__visually-hidden]="iconOnly()">{{ label() }}</span>
+  }
+
+  @if (!loading() && icon() === 'google' && iconPosition() === 'right') {
+    <svg data-p-icon="google" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (!loading() && icon() === 'apple' && iconPosition() === 'right') {
+    <svg data-p-icon="apple" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (!loading() && icon() === 'eye' && iconPosition() === 'right') {
+    <svg data-p-icon="eye" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (!loading() && icon() === 'eye-slash' && iconPosition() === 'right') {
+    <svg data-p-icon="eye-slash" class="prime-button__icon" aria-hidden="true"></svg>
+  } @else if (!loading() && icon() && iconPosition() === 'right') {
+    <span class="prime-button__icon" [ngClass]="icon()" aria-hidden="true"></span>
+  }
+
+  @if (badge()) {
+    <span class="prime-button__badge" [ngClass]="badgeClass()">{{ badge() }}</span>
+  }
+</button>

@@ -1,0 +1,62 @@
+:host {
+  display: inline-block;
+}
+
+.prime-button__icon,
+.prime-button__loading-icon {
+  display: inline-block;
+}
+
+.prime-button__icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.prime-button__loading-icon:not([class*="pi-"]) {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: prime-button-spin 700ms linear infinite;
+}
+
+.prime-button__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  font-size: 0.75em;
+}
+
+.prime-button--icon-only {
+  aspect-ratio: 1;
+  justify-content: center;
+  padding-inline: 0.625rem;
+}
+
+.prime-button__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes prime-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prime-button__loading-icon {
+    animation-duration: 1.5s;
+  }
+}

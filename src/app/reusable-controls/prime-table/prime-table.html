@@ -1,0 +1,38 @@
+<p-table
+  [value]="value()"
+  [paginator]="paginator()"
+  [rows]="rows()"
+  [rowsPerPageOptions]="rowsPerPageOptions()"
+  [loading]="loading()"
+  [rowHover]="rowHover()"
+  [stripedRows]="stripedRows()"
+  [showGridlines]="showGridlines()"
+  [tableStyle]="tableStyle()"
+>
+  <ng-template #header>
+    <tr>
+      @for (column of columns(); track column.field) {
+        @if (column.sortable) {
+          <th [pSortableColumn]="column.field">
+            {{ column.header }}
+            <p-sort-icon [field]="column.field" />
+          </th>
+        } @else {
+          <th>{{ column.header }}</th>
+        }
+      }
+    </tr>
+  </ng-template>
+  <ng-template #body let-row>
+    <tr>
+      @for (column of columns(); track column.field) {
+        <td>{{ cellValue(row, column.field) }}</td>
+      }
+    </tr>
+  </ng-template>
+  <ng-template #emptymessage>
+    <tr>
+      <td [attr.colspan]="columns().length || 1">{{ emptyMessage() }}</td>
+    </tr>
+  </ng-template>
+</p-table>

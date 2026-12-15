@@ -1,0 +1,70 @@
+:root {
+  --font-family-base:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+    /* "Geist", sans-serif; */
+
+  --font-size-heading: clamp(2rem, 4vw, 3rem);
+  --font-size-subheading: 1.25rem;
+  --font-size-label: 0.875rem;
+  --font-size-paragraph: 1rem;
+
+  --font-weight-heading: 700;
+  --font-weight-subheading: 600;
+  --font-weight-label: 600;
+  --font-weight-paragraph: 400;
+
+  --line-height-heading: 1.15;
+  --line-height-subheading: 1.4;
+  --line-height-label: 1.4;
+  --line-height-paragraph: 1.6;
+
+  --letter-spacing-heading: -0.02em;
+  --color-text-primary: #1f2937;
+  --color-text-secondary: #4b5563;
+}
+
+body {
+    background-color: var(--color-light);
+    font-family: var(--font-family-base);
+    color: var(--color-default);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.text-heading {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.text-subheading {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-subheading);
+  line-height: var(--line-height-subheading);
+}
+
+.text-label {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-label);
+}
+
+.text-paragraph {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-paragraph);
+  font-weight: var(--font-weight-paragraph);
+  line-height: var(--line-height-paragraph);
+}

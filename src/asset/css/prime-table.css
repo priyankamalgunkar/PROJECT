@@ -1,0 +1,83 @@
+:root {
+  --prime-table-font-family: var(--font-family-base, inherit);
+  --prime-table-font-size: 0.875rem;
+  --prime-table-line-height: 1.5;
+  --prime-table-color: #374151;
+  --prime-table-background: #fff;
+  --prime-table-header-color: #1f2937;
+  --prime-table-header-background: #f8fafc;
+  --prime-table-border-color: #e5e7eb;
+  --prime-table-row-hover-background: #f3f4f6;
+  --prime-table-row-striped-background: #f9fafb;
+  --prime-table-row-selected-color: #1d4ed8;
+  --prime-table-row-selected-background: #eff6ff;
+  --prime-table-cell-padding: 0.75rem 1rem;
+  --prime-table-border-radius: 0.5rem;
+  --prime-table-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+  --prime-table-transition: background-color 150ms ease, color 150ms ease;
+}
+
+.p-datatable {
+  overflow: hidden;
+  border: 1px solid var(--prime-table-border-color);
+  border-radius: var(--prime-table-border-radius);
+  color: var(--prime-table-color);
+  background-color: var(--prime-table-background);
+  font-family: var(--prime-table-font-family);
+  font-size: var(--prime-table-font-size);
+  line-height: var(--prime-table-line-height);
+  box-shadow: var(--prime-table-shadow);
+}
+
+.p-datatable-table-container {
+  overflow-x: auto;
+}
+
+.p-datatable-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.p-datatable-thead > tr > th,
+.p-datatable-tfoot > tr > td {
+  padding: var(--prime-table-cell-padding);
+  color: var(--prime-table-header-color);
+  background-color: var(--prime-table-header-background);
+  border-bottom: 1px solid var(--prime-table-border-color);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.p-datatable-tbody > tr > td {
+  padding: var(--prime-table-cell-padding);
+  border-bottom: 1px solid var(--prime-table-border-color);
+  transition: var(--prime-table-transition);
+}
+
+.p-datatable-tbody > tr:last-child > td,
+.p-datatable-tfoot > tr:last-child > td {
+  border-bottom: 0;
+}
+
+.p-datatable-tbody > tr:not(.p-datatable-row-selected):hover > td {
+  background-color: var(--prime-table-row-hover-background);
+}
+
+.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) > td {
+  background-color: var(--prime-table-row-striped-background);
+}
+
+.p-datatable-tbody > tr.p-datatable-row-selected > td {
+  color: var(--prime-table-row-selected-color);
+  background-color: var(--prime-table-row-selected-background);
+}
+
+.p-datatable-sort-icon {
+  color: var(--prime-table-header-color);
+}
+
+.p-datatable .p-paginator {
+  border-top: 1px solid var(--prime-table-border-color);
+}

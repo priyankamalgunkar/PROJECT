@@ -1,0 +1,17 @@
+<p-select
+  [options]="options()"
+  [ngModel]="value()"
+  (ngModelChange)="value.set($event)"
+  [optionLabel]="optionLabel()"
+  [optionValue]="optionValue()"
+  [placeholder]="placeholder()"
+  [inputId]="id()"
+  [attr.name]="name()"
+  [ariaLabel]="ariaLabel()"
+  [disabled]="disabled()"
+  [required]="required()"
+  [invalid]="invalid()"
+  [filter]="filter()"
+  [showClear]="showClear()"
+  [style.width]="fluid() ? '100%' : null"
+/>

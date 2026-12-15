@@ -1,0 +1,21 @@
+<p-radiobutton
+  [value]="optionValue()"
+  [ngModel]="value()"
+  (ngModelChange)="value.set($event)"
+  [inputId]="id()"
+  [name]="name() ?? ''"
+  [ariaLabel]="ariaLabel() || label() || undefined"
+  [ariaLabelledBy]="ariaLabelledBy()"
+  [tabindex]="tabIndex()"
+  [disabled]="disabled()"
+  [required]="required()"
+  [invalid]="invalid()"
+  [binary]="binary()"
+  [autofocus]="autofocus()"
+  [variant]="variant()"
+  [size]="size()"
+/>
+
+@if (label()) {
+  <label [attr.for]="id()">{{ label() }}</label>
+}

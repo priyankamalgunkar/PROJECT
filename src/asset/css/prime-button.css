@@ -1,0 +1,168 @@
+:root {
+  --button-font-family: inherit;
+  --button-font-size: 0.875rem;
+  --button-font-weight: 600;
+  --button-line-height: 1.25rem;
+  --button-padding-block: 0.625rem;
+  --button-padding-inline: 1rem;
+  --button-border-radius: 0.375rem;
+  --button-border-width: 1px;
+  --button-transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  --button-focus-ring: 0 0 0 3px rgb(59 130 246 / 30%);
+
+  --button-bg: #f3f4f6;
+  --button-hover: #e5e7eb;
+  --button-text: #374151;
+  --button-primary-bg: #2563eb;
+  --button-primary-hover: #1d4ed8;
+  --button-primary-text: #fff;
+  --button-secondary-bg: #fff;
+  --button-secondary-hover: #f3f4f6;
+  --button-secondary-text: #374151;
+  --button-secondary-border: #d1d5db;
+
+  --button-edit-bg: #d97706;
+  --button-edit-hover: #b45309;
+  --button-list-bg: #475569;
+  --button-list-hover: #334155;
+  --button-save-bg: #16a34a;
+  --button-save-hover: #15803d;
+  --button-cancel-bg: #dc2626;
+  --button-cancel-hover: #b91c1c;
+  --button-display-bg: #0891b2;
+  --button-display-hover: #0e7490;
+  --button-show-bg: #4f46e5;
+  --button-show-hover: #4338ca;
+  --button-view-bg: #0284c7;
+  --button-view-hover: #0369a1;
+  --button-clear-bg: #64748b;
+  --button-clear-hover: #475569;
+  --button-restart-bg: #7c3aed;
+  --button-restart-hover: #6d28d9;
+  --button-action-text: #fff;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: var(--button-border-width) solid transparent;
+  border-radius: var(--button-border-radius);
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+  text-align: center;
+  text-decoration: none;
+  color: var(--button-text);
+  background-color: var(--button-bg);
+  cursor: pointer;
+  transition: var(--button-transition);
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--button-focus-ring);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btn-primary {
+  color: var(--button-primary-text);
+  background-color: var(--button-primary-bg);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--button-primary-hover);
+}
+
+.btn-secondary {
+  color: var(--button-secondary-text);
+  border-color: var(--button-secondary-border);
+  background-color: var(--button-secondary-bg);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--button-secondary-hover);
+}
+
+.btn-edit {
+  --button-action-bg: var(--button-edit-bg);
+  --button-action-hover: var(--button-edit-hover);
+}
+
+.btn-list {
+  --button-action-bg: var(--button-list-bg);
+  --button-action-hover: var(--button-list-hover);
+}
+
+.btn-save {
+  --button-action-bg: var(--button-save-bg);
+  --button-action-hover: var(--button-save-hover);
+}
+
+.btn-cancel {
+  --button-action-bg: var(--button-cancel-bg);
+  --button-action-hover: var(--button-cancel-hover);
+}
+
+.btn-display {
+  --button-action-bg: var(--button-display-bg);
+  --button-action-hover: var(--button-display-hover);
+}
+
+.btn-show {
+  --button-action-bg: var(--button-show-bg);
+  --button-action-hover: var(--button-show-hover);
+}
+
+.btn-view {
+  --button-action-bg: var(--button-view-bg);
+  --button-action-hover: var(--button-view-hover);
+}
+
+.btn-clear {
+  --button-action-bg: var(--button-clear-bg);
+  --button-action-hover: var(--button-clear-hover);
+}
+
+.btn-restart {
+  --button-action-bg: var(--button-restart-bg);
+  --button-action-hover: var(--button-restart-hover);
+}
+
+.btn-edit,
+.btn-list,
+.btn-save,
+.btn-cancel,
+.btn-display,
+.btn-show,
+.btn-view,
+.btn-clear,
+.btn-restart {
+color: var(--button-action-text);
+  background-color: var(--button-action-bg);
+}
+
+.btn-edit:hover:not(:disabled),
+.btn-list:hover:not(:disabled),
+.btn-save:hover:not(:disabled),
+.btn-cancel:hover:not(:disabled),
+.btn-display:hover:not(:disabled),
+.btn-show:hover:not(:disabled),
+.btn-view:hover:not(:disabled),
+.btn-clear:hover:not(:disabled),
+.btn-restart:hover:not(:disabled) {
+  background-color: var(--button-action-hover);
+}

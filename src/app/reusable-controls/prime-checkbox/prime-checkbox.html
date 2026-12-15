@@ -1,0 +1,20 @@
+<p-checkbox
+  [ngModel]="checked()"
+  (ngModelChange)="checked.set($event)"
+  [binary]="true"
+  [inputId]="id()"
+  [name]="name() ?? ''"
+  [ariaLabel]="ariaLabel() || label() || undefined"
+  [ariaLabelledBy]="ariaLabelledBy()"
+  [tabindex]="tabIndex()"
+  [disabled]="disabled()"
+  [required]="required()"
+  [invalid]="invalid()"
+  [autofocus]="autofocus()"
+  [variant]="variant()"
+  [size]="size()"
+/>
+
+@if (label()) {
+  <label [attr.for]="id()">{{ label() }}</label>
+}

@@ -1,0 +1,7 @@
+:host {
+  display: inline-block;
+}
+
+:host.prime-select--fluid {
+  display: block;
+}
