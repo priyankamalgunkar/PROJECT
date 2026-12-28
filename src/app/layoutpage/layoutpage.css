@@ -32,14 +32,6 @@
   border-bottom: 1px solid #eef1f4;
 }
 
-.brand-mark {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  color: #20b486;
-}
-
 .brand-mark svg {
   width: 24px;
   fill: currentColor;
@@ -94,11 +86,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 36px;
-  padding: 8px 12px;
-  color: #647180;
-  font-size: 13px;
-  line-height: 1;
+  /* min-height: 36px; */
+  padding: 6px 10px;
+  color: #2f3a4b;
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
   border-radius: 7px;
   transition:
@@ -108,13 +100,13 @@
 }
 
 .menu-link:hover {
-  color: #14966d;
-  background: #f1faf7;
+  color: #fff;
+  background: #1e293b;
 }
 
 .menu-link.active {
-  color: #108a64;
-  background: #e7f8f2;
+  color: #fff;
+  background: #1e293b;
   font-weight: 600;
 }
 
@@ -122,7 +114,7 @@
   position: absolute;
   inset: 8px auto 8px 0;
   width: 3px;
-  background: #20b486;
+  background: #fff;
   border-radius: 0 3px 3px 0;
   content: '';
 }
@@ -222,7 +214,7 @@
   right: 8px;
   width: 7px;
   height: 7px;
-  background: #20b486;
+  background: #2563eb;
   border: 2px solid #ffffff;
   border-radius: 50%;
 }
@@ -243,19 +235,19 @@
 
 .avatar {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   color: #ffffff;
-  background: #20b486;
+  background: #2563eb;
   border-radius: 50%;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .profile-name {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .page-content {

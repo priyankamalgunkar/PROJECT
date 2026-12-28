@@ -47,22 +47,7 @@ export const routes: Routes = [
           ),
         data: { title: 'Dashboard' },
       },
-      {
-        path: 'applications',
-        loadComponent: () =>
-          import('./dashboard/dashboard').then(
-            (module) => module.DashboardComponent,
-          ),
-        data: { title: 'Applications' },
-      },
-      {
-        path: 'layouts',
-        loadComponent: () =>
-          import('./dashboard/dashboard').then(
-            (module) => module.DashboardComponent,
-          ),
-        data: { title: 'Layouts' },
-      },
+      
       {
         path: 'inventory/products',
         loadComponent: () =>

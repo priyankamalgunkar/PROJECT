@@ -4,3 +4,8 @@
 @import './asset/css/typography.css';
 @import './asset/css/prime-button.css';
 @import './asset/css/prime-table.css';
+@import "geist/css/sans.css";
+
+body {
+  font-family: "Geist", sans-serif;
+}

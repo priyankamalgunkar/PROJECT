@@ -58,6 +58,7 @@ export class LoginFormComponent {
 
     this.submitted = true;
     this.loginSubmitted.emit(this.loginForm.getRawValue());
+    void this.router.navigate(['/layoutpage']);
   }
 
   updateUsername(value: string): void {
