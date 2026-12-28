@@ -2,9 +2,7 @@
 
 :root {
   --font-family-base:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
-    /* "Geist", sans-serif; */
+    "Geist", sans-serif;
 
   --font-size-heading: clamp(2rem, 4vw, 3rem);
   --font-size-subheading: 1.25rem;

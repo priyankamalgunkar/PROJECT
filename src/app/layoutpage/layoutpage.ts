@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { NgClass } from '@angular/common';
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 interface MenuItem {
   label: string;
@@ -15,12 +18,13 @@ interface MenuSection {
 
 @Component({
   selector: 'app-layoutpage',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [NgClass, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './layoutpage.html',
   styleUrl: './layoutpage.css',
 })
 export class LayoutPageComponent {
   sidebarOpen = false;
+  sidebarCollapsed = false;
 
   readonly menuSections: MenuSection[] = [
     {
@@ -28,8 +32,6 @@ export class LayoutPageComponent {
       expanded: true,
       items: [
         { label: 'Dashboard', route: '/layoutpage/dashboard', icon: 'dashboard' },
-        { label: 'Applications', route: '/layoutpage/applications', icon: 'grid' },
-        { label: 'Layouts', route: '/layoutpage/layouts', icon: 'layout' },
       ],
     },
     {
@@ -79,8 +81,19 @@ export class LayoutPageComponent {
     },
   ];
 
+  private readonly route = inject(ActivatedRoute);
+
+  readonly title = toSignal(
+    this.route.data.pipe(map((data) => String(data['title'] ?? ''))),
+    { initialValue: '' },
+  );
+
   toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
+  }
+
+  toggleSidebarCollapse(): void {
+    this.sidebarCollapsed = !this.sidebarCollapsed;
   }
 
   closeSidebar(): void {
